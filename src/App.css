@@ -11,15 +11,24 @@
     text-align: left;
 }
 
-.page__title {
+/* .page__title {
     margin: 0;
     font-size: 2rem;
+    
+} */
+.page__title {
+    margin: 0;
+    font-size:2rem;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+    color: var(--border);
 }
-
 .page__subtitle {
     margin: 0;
-    color: #888;
+    color: var(--accent);      
+   
 }
+
+
 
 .toolbar {
     display: flex;
@@ -32,9 +41,10 @@
     border-radius: 8px;
     border: 1px solid #3a3a3a;
     padding: 0.5rem 0.9rem;
-    background: #1a1a1a;
+    background: #306230;
     color: inherit;
     cursor: pointer;
+    
 }
 
 .theme {
@@ -58,7 +68,7 @@
 }
 
 .search__results {
-    color: #888;
+    color: var(--accent);
 }
 
 .contacts {
@@ -75,10 +85,11 @@
 }
 
 .contact-card {
-    border: 1px solid #333;
-    border-radius: 12px;
+    border: 1px solid var(--highlight);
+    border-radius: 0;
     padding: 1rem;
-    background: #111;
+    background: var(--accent);
+    box-shadow: 6px 6px 0 var(--shadow);  /* Add depth */
 }
 
 .contact-card__name {
@@ -101,7 +112,7 @@
 .form__body {
     display: grid;
     gap: 0.75rem 1rem;
-    grid-template-columns: 1fr 1fr 160px auto;
+    grid-template-columns: 1fr 1fr 1fr auto;
     align-items: end;
 }
 
@@ -112,11 +123,13 @@
 
 input,
 select {
-    border-radius: 8px;
-    border: 1px solid #3a3a3a;
+    border-radius: 0;
+    border: 3px solid var(--border);
     padding: 0.5rem 0.75rem;
-    background: #1a1a1a;
-    color: inherit;
+    background: var(--accent);
+    color: var(--highlight);
+    box-shadow: inset 2px 2px 0 var(--shadow);  /* Add depth */
+
 }
 
 .form__actions {
@@ -126,7 +139,7 @@ select {
 
 .page__footer {
     margin-top: 3rem;
-    color: #777;
+    color: var(--border);
     text-align: center;
 }
 

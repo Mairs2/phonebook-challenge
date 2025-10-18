@@ -20,6 +20,48 @@ const FALLBACK_CONTACTS = [
         phone: "(555) 010-0103",
         email: "grace@example.com",
     },
+    {
+        id: 4,
+        name: "Margaret Hamilton",
+        phone: "(929) 010-0010",
+        email: "Hmargaret@outlook.com",
+    },
+    {
+        id: 5,
+        name: "Kami Johnson",
+        phone: "(915) 040-0100",
+        email: "kamiJ@yahoomail.com",
+    },
+    {
+        id: 6,
+        name: "Mary Jackson",
+        phone: "(353) 410-0156",
+        email: "mary128@outlook.com"
+    },
+    {
+        id: 7,
+        name: "Dorothy Vaughan",
+        phone: "(515) 019-0127",
+        email: "dory#2@hotmail.com"
+    },
+    {
+        id: 8,
+        name: "Julia Bueno",
+        phone: "(345) 110-0108",
+        email: "JuliaChild@gmail.com"
+    },
+    {
+        id: 9,
+        name: "Lizzie McGuire",
+        phone: "(011) 557-0198",
+        email: "Mcliz@gmail.com"
+    },
+    {
+        id: 10,
+        name: "Yemair Timberlands",
+        phone: "(917) 005-2140",
+        email: "YemairTims@outlook.com"
+    }
 ];
 
 const App = () => {
@@ -40,8 +82,8 @@ const App = () => {
     return (
         <main className="page" data-testid="page-root">
             <header className="page__header">
-                <h1 className="page__title">Phonebook Challenge</h1>
-                <p className="page__subtitle">Build a simple contact directory</p>
+                <h1 className="page__title">Mary's Phonebook</h1>
+                <p className="page__subtitle">Find or add a contact</p>
             </header>
 
             <section className="search" aria-labelledby="search-heading">
@@ -90,7 +132,7 @@ const App = () => {
                             id="phone"
                             name="phone"
                             inputMode="tel"
-                            placeholder="(555) 555-5555"
+                            placeholder="(000) 000-0000"
                             value={form.phone}
                             onChange={(e) =>
                                 setForm({ ...form, phone: e.target.value })
@@ -120,8 +162,7 @@ const App = () => {
 
             <footer className="page__footer">
                 <small>
-                    Starter provided. Complete tasks per README and make this page
-                    shine.
+                    Mary Odetayo &copy; {new Date().getFullYear()}
                 </small>
             </footer>
         </main>
