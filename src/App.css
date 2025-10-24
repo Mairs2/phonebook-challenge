@@ -95,6 +95,7 @@
 .contact-card__name {
     margin: 0 0 0.25rem 0;
     font-size: 1.1rem;
+    color: var(--highlight);
 }
 
 .contact-card__email,

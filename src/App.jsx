@@ -83,7 +83,7 @@ const App = () => {
         <main className="page" data-testid="page-root">
             <header className="page__header">
                 <h1 className="page__title">Mary's Phonebook</h1>
-                <p className="page__subtitle">Find or add a contact</p>
+                <p className="page__subtitle">Find or Add a contact</p>
             </header>
 
             <section className="search" aria-labelledby="search-heading">
@@ -110,6 +110,24 @@ const App = () => {
 
             <section className="contacts" aria-labelledby="contacts-heading">
                 <h2 id="contacts-heading">Contacts</h2>
+                {/* <ul className="contacts__grid" data-testid="contacts-list">
+                    <li className="contact-card" data-testid="contact-card">
+                        <h3 className="contact-card__name">Ada  Lovelace</h3>  Test Data
+                        <p className="contact-card__phone">(555) 010-0101</p>
+                        <p className="contact-card__email">ada@lovelace.com</p>    Test Data
+                    </li>   
+                </ul> */}
+                <ul className="contacts__grid" data-testid="contacts-list">
+                    {contacts.map((contact) => (
+                        <li key={contact.id} className="contact-card" data-testid="contact-card">
+                            <h3 className="contact-card__name">{contact.name}</h3>
+                            <p className="contact-card__phone">{contact.phone}</p>
+                            <p className="contact-card__email">{contact.email}</p>
+
+                        </li>
+                    ))}
+                </ul>
+
             </section>
 
             <section className="form" aria-labelledby="form-heading">
