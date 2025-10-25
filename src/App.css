@@ -37,7 +37,7 @@
     flex-wrap: wrap;
 }
 
-.btn {
+/* .btn {
     border-radius: 8px;
     border: 1px solid #3a3a3a;
     padding: 0.5rem 0.9rem;
@@ -45,6 +45,31 @@
     color: inherit;
     cursor: pointer;
     
+} */
+
+.btn {
+    border-radius: 0;
+    border: 4px solid var(--border);
+    padding: 0.5rem 0.9rem;
+    background: var(--fg);
+    color: var(--bg);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--shadow), inset -2px -2px 0 var(--shadow);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn:hover {
+    background: var(--highlight);
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.btn:focus {
+    /* Creates a visible focus indicator (3px thick, highlight color) */
+    outline: 3px solid var(--highlight); 
+    outline-offset: 3px;
 }
 
 .theme {
@@ -91,6 +116,11 @@
     background: var(--accent);
     box-shadow: 6px 6px 0 var(--shadow);  /* Add depth */
 }
+.contact-card__image {
+      width: 50px;
+      height: 50px;
+      image-rendering: pixelated;
+  }
 
 .contact-card__name {
     margin: 0 0 0.25rem 0;
@@ -131,6 +161,14 @@ select {
     color: var(--highlight);
     box-shadow: inset 2px 2px 0 var(--shadow);  /* Add depth */
 
+}
+input:focus,
+select:focus {
+    outline: 3px solid var(--highlight);
+    /* Adds 2px spacing between element and outline */
+    outline-offset: 2px;
+     /* Changes border to bright green when focused */
+    border-color: var(--fg);
 }
 
 .form__actions {

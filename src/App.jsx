@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-
+import gameBoyImage from  "../images/GameBoy.png";
 const FALLBACK_CONTACTS = [
     {
         id: 1,
@@ -117,17 +117,18 @@ const App = () => {
                         <p className="contact-card__email">ada@lovelace.com</p>    Test Data
                     </li>   
                 </ul> */}
+                {/* Displaying contacts using .map(), gets the contacts from APP.jsx
+                using a loop and displays it.  */}
                 <ul className="contacts__grid" data-testid="contacts-list">
                     {contacts.map((contact) => (
                         <li key={contact.id} className="contact-card" data-testid="contact-card">
+                            <img src={gameBoyImage} alt="gameBoy Icon" className="contact-card__image"/>
                             <h3 className="contact-card__name">{contact.name}</h3>
                             <p className="contact-card__phone">{contact.phone}</p>
                             <p className="contact-card__email">{contact.email}</p>
-
                         </li>
                     ))}
                 </ul>
-
             </section>
 
             <section className="form" aria-labelledby="form-heading">
@@ -179,9 +180,7 @@ const App = () => {
             </section>
 
             <footer className="page__footer">
-                <small>
-                    Mary Odetayo &copy; {new Date().getFullYear()}
-                </small>
+                <small>Mary Odetayo &copy; {new Date().getFullYear()}</small>
             </footer>
         </main>
     );
