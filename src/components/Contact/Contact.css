@@ -1,6 +1,37 @@
+.contacts {
+    margin-top: 1.5rem;
+}
+
+.contacts__grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
 .contact-card {
-    flex: 1;
-    width: 350px;
-    height: 350px;
-    border: 1px solid #000;
+    border: 1px solid var(--highlight);
+    border-radius: 0;
+    padding: 1rem;
+    background: var(--accent);
+    box-shadow: 6px 6px 0 var(--shadow);  /* Add depth */
+}
+.contact-card__image { /* Added for photo */
+      width: 50px;
+      height: 50px;
+      image-rendering: pixelated;
+  }
+
+.contact-card__name {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.1rem;
+    color: var(--highlight);
+}
+
+.contact-card__email,
+.contact-card__phone {
+    margin: 0.1rem 0;
+    color: #aaa;
 }

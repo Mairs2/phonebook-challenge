@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-import gameBoyImage from  "../images/GameBoy.png";
+import gameBoyImage from  "./images/GameBoy.png";
+import Contact from "./components/Contact/Contact";
 const FALLBACK_CONTACTS = [
     {
         id: 1,
         name: "Ada Lovelace",
         phone: "(555) 010-0101",
         email: "ada@example.com",
+        photo : gameBoyImage
     },
     {
         id: 2,
         name: "Alan Turing",
         phone: "(555) 010-0102",
         email: "alan@example.com",
+        // photo: 
     },
     {
         id: 3,
@@ -110,25 +113,30 @@ const App = () => {
 
             <section className="contacts" aria-labelledby="contacts-heading">
                 <h2 id="contacts-heading">Contacts</h2>
+                
                 {/* <ul className="contacts__grid" data-testid="contacts-list">
-                    <li className="contact-card" data-testid="contact-card">
-                        <h3 className="contact-card__name">Ada  Lovelace</h3>  Test Data
-                        <p className="contact-card__phone">(555) 010-0101</p>
-                        <p className="contact-card__email">ada@lovelace.com</p>    Test Data
-                    </li>   
+                    {contacts.map((contact) => {
+                        return (
+                            <div className="contact-card">
+                                <img src={gameBoyImage} alt="gameBoy Icon" className="contact-card__image"/>
+                                <h3 className="contact-card__name">{contact.name}</h3>
+                                <p className="contact-card__phone">{contact.phone}</p>
+                                <p className="contact-card__email">{contact.email}</p>
+                            </div>
+                        );
+                    })}
                 </ul> */}
-                {/* Displaying contacts using .map(), gets the contacts from APP.jsx
-                using a loop and displays it.  */}
-                <ul className="contacts__grid" data-testid="contacts-list">
+                <div className="contacts__grid" data-testid="contacts-list">
                     {contacts.map((contact) => (
-                        <li key={contact.id} className="contact-card" data-testid="contact-card">
-                            <img src={gameBoyImage} alt="gameBoy Icon" className="contact-card__image"/>
-                            <h3 className="contact-card__name">{contact.name}</h3>
-                            <p className="contact-card__phone">{contact.phone}</p>
-                            <p className="contact-card__email">{contact.email}</p>
-                        </li>
+                        <Contact
+                            key={contact.id}
+                            name={contact.name}
+                            phone={contact.phone}
+                            email={contact.email}
+                            photo={contact.photo}
+                        />
                     ))}
-                </ul>
+                </div>
             </section>
 
             <section className="form" aria-labelledby="form-heading">

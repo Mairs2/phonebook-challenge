@@ -116,7 +116,7 @@
     background: var(--accent);
     box-shadow: 6px 6px 0 var(--shadow);  /* Add depth */
 }
-.contact-card__image {
+.contact-card__image { /* Added for photo */
       width: 50px;
       height: 50px;
       image-rendering: pixelated;
