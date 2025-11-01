@@ -1,69 +1,86 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
-import gameBoyImage from  "./images/GameBoy.png";
+import gameboyImage from "./images/GameBoy.png";
+import face1 from "./images/cryingFace.png";
+import face2 from "./images/pixil1.png";
+import face3 from "./images/pixil2.png";
+import face4 from "./images/pixil3.png";
+import face5 from "./images/pixil4.png";
+import face6 from "./images/pixil5.png";
+import face7 from "./images/pixil6.png";
+import face8 from "./images/pixil7.png";
+import face9 from "./images/pixil8.png";
 import Contact from "./components/Contact/Contact";
 const FALLBACK_CONTACTS = [
     {
         id: 1,
-        name: "Ada Lovelace",
+        name: "Ada Lovelace Smith",
         phone: "(555) 010-0101",
         email: "ada@example.com",
-        photo : gameBoyImage
+        photo : gameboyImage
     },
     {
         id: 2,
-        name: "Alan Turing",
+        name: "Alan Turing-Machine",
         phone: "(555) 010-0102",
         email: "alan@example.com",
-        // photo: 
+        photo: face1
     },
     {
         id: 3,
         name: "Grace Hopper",
         phone: "(555) 010-0103",
         email: "grace@example.com",
+        photo: face2
     },
     {
         id: 4,
         name: "Margaret Hamilton",
         phone: "(929) 010-0010",
         email: "Hmargaret@outlook.com",
+        photo: face3
     },
     {
         id: 5,
         name: "Kami Johnson",
         phone: "(915) 040-0100",
         email: "kamiJ@yahoomail.com",
+        photo: face4
     },
     {
         id: 6,
-        name: "Mary Jackson",
+        name: "Maryland Jackson",
         phone: "(353) 410-0156",
-        email: "mary128@outlook.com"
+        email: "mary128@outlook.com",
+        photo: face5
     },
     {
         id: 7,
         name: "Dorothy Vaughan",
         phone: "(515) 019-0127",
-        email: "dory#2@hotmail.com"
+        email: "dory#2@hotmail.com",
+        photo: face6
     },
     {
         id: 8,
         name: "Julia Bueno",
         phone: "(345) 110-0108",
-        email: "JuliaChild@gmail.com"
+        email: "JuliaChild@gmail.com",
+        photo: face7
     },
     {
         id: 9,
         name: "Lizzie McGuire",
         phone: "(011) 557-0198",
-        email: "Mcliz@gmail.com"
+        email: "Mclizzie@gmail.com",
+        photo: face8
     },
     {
         id: 10,
         name: "Yemair Timberlands",
         phone: "(917) 005-2140",
-        email: "YemairTims@outlook.com"
+        email: "YemairTims@outlook.com",
+        photo: face9
     }
 ];
 
@@ -71,6 +88,8 @@ const App = () => {
     const [contacts, setContacts] = useState(FALLBACK_CONTACTS);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+
+    const [currentPage, setCurrentPage] = useState(0);
 
     useEffect(() => {}, []);
 
@@ -80,6 +99,15 @@ const App = () => {
     function handleSubmit(e) {
         e.preventDefault();
         // Add contact submission logic here
+    }
+
+    const currentContact = contacts[currentPage]; // Get the contact for the current page
+
+    const handlePrevious = () => { //button for previous page math handler, calls setCurrentPage to update state
+        setCurrentPage(prev => Math.max(prev - 1, 0));
+    };
+    const handleNext = () => { //button for next page math handler, calls setCurrentPage to update state
+        setCurrentPage(prev => Math.min(prev + 1, contacts.length - 1));
     }
 
     return (
@@ -113,29 +141,47 @@ const App = () => {
 
             <section className="contacts" aria-labelledby="contacts-heading">
                 <h2 id="contacts-heading">Contacts</h2>
-                
-                {/* <ul className="contacts__grid" data-testid="contacts-list">
-                    {contacts.map((contact) => {
-                        return (
-                            <div className="contact-card">
-                                <img src={gameBoyImage} alt="gameBoy Icon" className="contact-card__image"/>
-                                <h3 className="contact-card__name">{contact.name}</h3>
-                                <p className="contact-card__phone">{contact.phone}</p>
-                                <p className="contact-card__email">{contact.email}</p>
-                            </div>
-                        );
-                    })}
-                </ul> */}
+
                 <div className="contacts__grid" data-testid="contacts-list">
-                    {contacts.map((contact) => (
-                        <Contact
-                            key={contact.id}
-                            name={contact.name}
-                            phone={contact.phone}
-                            email={contact.email}
-                            photo={contact.photo}
-                        />
-                    ))}
+                    <Contact
+                        key={currentContact.id}
+                        name={currentContact.name}
+                        phone={currentContact.phone}
+                        email={currentContact.email}
+                        photo={currentContact.photo}
+                    />
+
+                    {/* {contacts.map((contact) => {
+                        return (
+                            <Contact
+                                key={contact.id}
+                                name={contact.name}
+                                phone={contact.phone}
+                                email={contact.email}
+                                photo={contact.photo}
+                            />
+                        );
+                    })} */}
+                </div>
+
+                <div className="pagination_controls">
+                    <button /*button for previous page */
+                        onClick={handlePrevious}
+                        disabled={currentPage === 0}
+                        className="page_btn"
+                    >
+                        Previous
+                    </button>
+                    <span>
+                        page {currentPage + 1} of {contacts.length} {/* pagination info */}
+                    </span>
+                    <button /*button for next page */
+                        onClick={handleNext}
+                        disabled={currentPage === contacts.length - 1}
+                        className="page_btn"
+                    >
+                        Next
+                    </button>
                 </div>
             </section>
 

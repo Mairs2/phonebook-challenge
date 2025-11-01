@@ -37,16 +37,6 @@
     flex-wrap: wrap;
 }
 
-/* .btn {
-    border-radius: 8px;
-    border: 1px solid #3a3a3a;
-    padding: 0.5rem 0.9rem;
-    background: #306230;
-    color: inherit;
-    cursor: pointer;
-    
-} */
-
 .btn {
     border-radius: 0;
     border: 4px solid var(--border);
@@ -94,44 +84,6 @@
 
 .search__results {
     color: var(--accent);
-}
-
-.contacts {
-    margin-top: 1.5rem;
-}
-
-.contacts__grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
-}
-
-.contact-card {
-    border: 1px solid var(--highlight);
-    border-radius: 0;
-    padding: 1rem;
-    background: var(--accent);
-    box-shadow: 6px 6px 0 var(--shadow);  /* Add depth */
-}
-.contact-card__image { /* Added for photo */
-      width: 50px;
-      height: 50px;
-      image-rendering: pixelated;
-  }
-
-.contact-card__name {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.1rem;
-    color: var(--highlight);
-}
-
-.contact-card__email,
-.contact-card__phone {
-    margin: 0.1rem 0;
-    color: #aaa;
 }
 
 .form {
@@ -189,4 +141,39 @@ select:focus {
     .search__controls {
         grid-template-columns: 1fr 1fr;
     }
+}
+
+.pagination_controls{ /*new for pagination buttons*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.pagination_controls button{  /*same as .btn */
+    border-radius: 0;
+    border: 4px solid var(--border);
+    padding: 0.5rem 0.9rem;
+    background: var(--fg);
+    color: var(--bg);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--shadow), inset -2px -2px 0 var(--shadow);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.pagination_controls button:hover{ /*same as .btn:hover */
+    background: var(--highlight);
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.pagination_controls button:disabled{
+    background-color: var(--border);
+    cursor: not-allowed; /* Change cursor to indicate disabled state */
+}
+
+.pagination_controls span{
+    font-weight: bold;
+    color: var(--shadow);
 }
