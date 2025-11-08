@@ -40,3 +40,29 @@
     margin: 0.1rem 0;
     color: #aaa;
 }
+
+/* highlight match style */
+.match-highlight {
+    background: var(--highlight);
+    color: var(--bg);
+    padding: 0 0.15rem;
+    border-radius: 2px;
+}
+
+/* small inline error message for form */
+.field__error {
+    color: #ffb3b3;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+/* responsive tweak: make contact card centered and full-width on narrow screens */
+@media (max-width: 720px) {
+    .contacts__grid {
+        padding: 0.5rem;
+    }
+    .contact-card {
+        width: 100%;
+        max-width: 420px;
+    }
+}

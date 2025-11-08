@@ -84,24 +84,146 @@ const FALLBACK_CONTACTS = [
     }
 ];
 
+const LOCAL_KEY = "contacts_data_v1";
+
 const App = () => {
-    const [contacts, setContacts] = useState(FALLBACK_CONTACTS);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [contacts, setContacts] = useState(FALLBACK_CONTACTS); // State to hold contacts
+    const [loading, setLoading] = useState(false); // State to track loading status
+    const [error, setError] = useState(null); // State to track error status
 
-    const [currentPage, setCurrentPage] = useState(0);
+    const [currentPage, setCurrentPage] = useState(0); // state to track current page
+    const [query, setQuery] = useState(""); // state to track search query
+     const [form, setForm] = useState({ name: "", phone: "", email: "" }); // state 
+     // to track form inputs
 
-    useEffect(() => {}, []);
+    const [formErrors, setFormErrors] = useState({}); // state to track form errors
 
-    const [query, setQuery] = useState("");
+    // load contacts from local storage or fetch with fallback
+  
+    useEffect(() => {
+         let mounted = true;
+         const load = async () => {
+             setLoading(true);
+             setError(null);
+             const stored = localStorage.getItem(LOCAL_KEY);
+             if (stored) {
+                 try {
+                     const parsed = JSON.parse(stored);
+                     if (mounted) {
+                         setContacts(parsed);
+                         setLoading(false);
+                     }
+                     // still attempt fetch to refresh in background (non-blocking)
+                     try {
+                         const res = await fetch("/data/contacts.json");
+                         if (!res.ok) throw new Error(res.statusText);
+                         const data = await res.json();
+                         // Attach a photo fallback for items without photos
+                         const enriched = data.map((c, i) => ({
+                             ...c,
+                             photo: gameboyImage,
+                         }));
+                         // don't overwrite localStorage if user has local edits — skip saving here
+                     } catch {
+                         // ignore background fetch errors when local data exists
+                     }
+                     return;
+                 } catch (e) {
+                     // corrupted local storage -> continue to fetch
+                     console.warn("Failed to parse stored contacts:", e);
+                 }
+             }
 
-    const [form, setForm] = useState({ name: "", phone: "", email: "" });
-    function handleSubmit(e) {
-        e.preventDefault();
-        // Add contact submission logic here
+             try {
+                 const res = await fetch("/data/contacts.json");
+                 if (!res.ok) throw new Error(res.statusText);
+                 const data = await res.json();
+                 const enriched = data.map((c) => ({ ...c, photo: gameboyImage }));
+                 if (mounted) {
+                     setContacts(enriched);
+                     setLoading(false);
+                     localStorage.setItem(LOCAL_KEY, JSON.stringify(enriched));
+                 }
+             } catch (err) {
+                 if (mounted) {
+                     setError(err.message || "Failed to fetch");
+                     setContacts(FALLBACK_CONTACTS);
+                     setLoading(false);
+                 }
+             }
+         };
+         load();
+         return () => {
+             mounted = false;
+         };
+    }, []);
+
+    // persist contacts to local storage on change
+    useEffect(() => {
+        try {
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(contacts));
+        } catch (e) {
+            console.warn("Failed to persist contacts:", e);
+        }
+
+    }, [contacts]);
+
+    // Filter contacts based on search query using case sensitive matching on name OR with phone
+    const filteredContacts = useMemo(() => {
+        const q = query.trim().toLowerCase();
+        if (q === "") return contacts;
+        return contacts.filter((c) =>{
+            const name = (c.name || "").toLowerCase();
+            const phone = (c.phone || "").toLowerCase();
+            return name.includes(q) || phone.includes(q);
+
+        });
+
+    }, [contacts, query]);
+
+    // make sure current page is valid when contacts or filter changes
+    useEffect(() => {
+        if (currentPage >= filteredContacts.length) {
+            setCurrentPage(Math.max(0, filteredContacts.length - 1));
+        }
+    }, [filteredContacts, currentPage]);
+
+    function validateForm(values) {
+         const errs = {};
+         if (!values.name || values.name.trim().length < 2) {
+             errs.name = "Name is required (min 2 characters).";
+         }
+         if (!values.phone || values.phone.trim().length === 0) {
+             errs.phone = "Phone is required.";
+         }
+         if (!values.email || !values.email.includes("@")) {
+             errs.email = "Email is required and must include @.";
+         }
+         return errs;
     }
 
-    const currentContact = contacts[currentPage]; // Get the contact for the current page
+    function handleSubmit(e) { //function to handle form submission
+        e.preventDefault();
+        // Add contact submission logic here
+        const errs = validateForm(form);
+        if (Object.keys(errs).length > 0) {
+            setFormErrors(errs);
+            return;
+        }
+        const newContact = {
+            id: Date.now(),
+            name: form.name.trim(),
+            phone: form.phone.trim(),
+            email: form.email.trim(),
+            photo: gameboyImage,
+        };
+        setContacts((prev) => [...prev, newContact]);
+        setForm({ name: "", phone: "", email: "" });
+        setFormErrors({});
+        setCurrentPage(0); // reset to first page to show new contact
+    }
+
+    const currentContact = filteredContacts[currentPage]; // Get the contact for the current page
 
     const handlePrevious = () => { //button for previous page math handler, calls setCurrentPage to update state
         setCurrentPage(prev => Math.max(prev - 1, 0));
@@ -126,14 +248,17 @@ const App = () => {
                         type="search"
                         placeholder="Search by name or phone"
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        onChange={(e) => {
+                            setQuery(e.target.value);
+                            setCurrentPage(0);
+                        }}
                         data-testid="search-input"
                     />
                 </div>
 
                 <p className="search__results" data-testid="results-count">
-                    Showing {contacts.length}{" "}
-                    {contacts.length === 1 ? "result" : "results"}
+                    Showing {filteredContacts.length}{" "}
+                    {filteredContacts.length === 1 ? "result" : "results"}
                     {loading ? " (loading...)" : ""}
                     {error ? ` (error: ${error})` : ""}
                 </p>
@@ -143,41 +268,37 @@ const App = () => {
                 <h2 id="contacts-heading">Contacts</h2>
 
                 <div className="contacts__grid" data-testid="contacts-list">
-                    <Contact
-                        key={currentContact.id}
-                        name={currentContact.name}
-                        phone={currentContact.phone}
-                        email={currentContact.email}
-                        photo={currentContact.photo}
-                    />
-
-                    {/* {contacts.map((contact) => {
-                        return (
-                            <Contact
-                                key={contact.id}
-                                name={contact.name}
-                                phone={contact.phone}
-                                email={contact.email}
-                                photo={contact.photo}
-                            />
-                        );
-                    })} */}
+                    {currentContact ? (
+                        <Contact
+                            key={currentContact.id}
+                            name={currentContact.name}
+                            phone={currentContact.phone}
+                            email={currentContact.email}
+                            photo={currentContact.photo}
+                        />
+                    ) : (
+                        <p>No contacts found.</p>
+                    )}
                 </div>
 
                 <div className="pagination_controls">
                     <button /*button for previous page */
                         onClick={handlePrevious}
-                        disabled={currentPage === 0}
+                        disabled={currentPage === 0 || filteredContacts.length === 0}
                         className="page_btn"
                     >
                         Previous
                     </button>
                     <span>
-                        page {currentPage + 1} of {contacts.length} {/* pagination info */}
+                        page {filteredContacts.length ? currentPage + 1 : 0} of{" "}
+                        {filteredContacts.length} {/* pagination info */}
                     </span>
                     <button /*button for next page */
                         onClick={handleNext}
-                        disabled={currentPage === contacts.length - 1}
+                        disabled={
+                            filteredContacts.length === 0 ||
+                            currentPage === filteredContacts.length - 1
+                        }
                         className="page_btn"
                     >
                         Next
@@ -198,6 +319,9 @@ const App = () => {
                             required
                             minLength={2}
                         />
+                        {formErrors.name && (
+                            <small className="error">{formErrors.name}</small>
+                        )}
                     </div>
                     <div className="field">
                         <label htmlFor="phone">Phone</label>
@@ -212,6 +336,9 @@ const App = () => {
                             }
                             required
                         />
+                        {formErrors.phone && (
+                            <small className="error">{formErrors.phone}</small>
+                        )}
                     </div>
                     <div className="field">
                         <label htmlFor="email">Email</label>
@@ -224,6 +351,9 @@ const App = () => {
                                 setForm({ ...form, email: e.target.value })
                             }
                         />
+                        {formErrors.email && 
+                            <small className="error">{formErrors.email}</small>
+                        }
                     </div>
                     <div className="form__actions">
                         <button className="btn" type="submit" data-testid="btn-add">
