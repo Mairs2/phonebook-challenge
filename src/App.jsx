@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import gameboyImage from "./images/GameBoy.png";
 import face1 from "./images/cryingFace.png";
@@ -84,6 +84,19 @@ const FALLBACK_CONTACTS = [
     }
 ];
 
+const AVAILABLE_PHOTOS = [ // Array of available photos for random assignment
+    gameboyImage,
+    face1,
+    face2,
+    face3,
+    face4,
+    face5,
+    face6,
+    face7,
+    face8,
+    face9
+];
+
 const LOCAL_KEY = "contacts_data_v1";
 
 const App = () => {
@@ -93,10 +106,12 @@ const App = () => {
 
     const [currentPage, setCurrentPage] = useState(0); // state to track current page
     const [query, setQuery] = useState(""); // state to track search query
-     const [form, setForm] = useState({ name: "", phone: "", email: "" }); // state 
+     const [form, setForm] = useState({ name: "", phone: "", email: "" }); // state
      // to track form inputs
 
     const [formErrors, setFormErrors] = useState({}); // state to track form errors
+
+    const isFirstRender = useRef(true); // Track first render to avoid overwriting localStorage
 
     // load contacts from local storage or fetch with fallback
   
@@ -160,6 +175,12 @@ const App = () => {
 
     // persist contacts to local storage on change
     useEffect(() => {
+        // Skip saving on first render to allow loading effect to restore data
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+
         try {
             localStorage.setItem(LOCAL_KEY, JSON.stringify(contacts));
         } catch (e) {
@@ -202,6 +223,11 @@ const App = () => {
          return errs;
     }
 
+    function getRandomPhoto() { //function to get random photo from AVAILABLE_PHOTOS array
+        const randomIndex = Math.floor(Math.random() * AVAILABLE_PHOTOS.length);
+        return AVAILABLE_PHOTOS[randomIndex];
+    }
+
     function handleSubmit(e) { //function to handle form submission
         e.preventDefault();
         // Add contact submission logic here
@@ -215,7 +241,7 @@ const App = () => {
             name: form.name.trim(),
             phone: form.phone.trim(),
             email: form.email.trim(),
-            photo: gameboyImage,
+            photo: getRandomPhoto(), //assign random photo to new contact
         };
         setContacts((prev) => [...prev, newContact]);
         setForm({ name: "", phone: "", email: "" });
